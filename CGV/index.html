@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gửi chút dễ thương...</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <link rel="stylesheet" type="text/css" href="https://npmcdn.com/flatpickr/dist/themes/confetti.css">
+
+    <section id="step4-form" class="screen hidden">
+        <div class="card">
+            <h2>Cho tớ xin chút thông tin nha</h2>
+            <form id="pickup-form">
+                <label>Mình đón cậu ở đâu nhỉ?</label>
+                <input type="text" id="location" required placeholder="Ví dụ: Cổng trường / Số nhà...">
+
+                <label>Mấy giờ thì tiện cho cậu?</label>
+                <input type="text" id="time" placeholder="Chọn ngày và giờ..." required readonly>
+
+                <button type="submit" id="submit-btn">Gửi cho mình nha</button>
+            </form>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="https://npmcdn.com/flatpickr/dist/l10n/vn.js"></script>
+    <script src="script.js"></script>
+</head>
+
+<body>
+    <div id="loading-screen" style="display: none; opacity: 0;">
+        <img src="images/cortislg.jpg" alt="Cortis Loading" class="loading-img">
+        <p class="loading-text">Đang tải..., ráng đợi nha</p>
+    </div>
+
+    <section id="step0-warning" class="screen active">
+        <div class="card">
+            <h2>Cảnh báo ⚠️</h2>
+            <p>Nội dung tiếp theo chứa một sự bí mật vô cùng nguy hiểm</p>
+            <p>Cậu hãy chắc chắn rằng đang ở một mình rồi mới ấn tiếp tục nhé 😥</p>
+            <button onclick="acceptWarning()" style="margin-top: 15px;">Tớ đang ở một mình</button>
+        </div>
+    </section>
+
+    <section id="step1-security" class="screen hidden">
+        <div class="card">
+            <h2>Câu hỏi bảo mật </h2>
+            <p class="hint">Gợi ý: Ngày tháng năm sinh của cậu hoặc tên nhóm nhạc cậu yêu thích</p>
+            <input type="text" id="answer-input" placeholder="Nhập câu trả lời vào đây nhé...">
+            <p id="error-msg" class="error hidden">Hông đúng nhaaaa</p>
+            <button onclick="checkAnswer()">Mở khóa</button>
+        </div>
+    </section>
+
+    <section id="step2-message" class="screen hidden">
+        <h1 id="greeting-text" class="fade-text hidden">
+            Xin chào<br><span class="user-name">Mai Anh</span>
+        </h1>
+
+        <div class="card fade-text hidden" id="message-card">
+            <div id="main-message">
+                <p>Lần đầu tiên gặp Mai Anh, mình đã đứng hình rất lâu vì không ngờ có một người con gái xinh đẹp đến
+                    vậy. Từ đó đến nay, mình vẫn luôn nhút nhát, chỉ dám nhìn cậu từ xa. Khi những tháng cấp 3 dần kết
+                    thúc, mình càng hối tiếc hơn khi chưa thể bày tỏ tấm lòng đến cậu.</p>
+                <p>Vậy nên tớ mong có thể nói chuyện thật lòng với cậu qua một buổi đi chơi nho nhỏ bất cứ khi nào cậu
+                    rảnh</p>
+                <p>Hic đừng kể với ai nha, tớ hứa sẽ không bắt cóc cậu qua campuchia đâu 😭😭😭</p>
+            </div>
+            <div id="action-buttons" class="hidden" style="margin-top: 20px;">
+                <button class="btn-agree" onclick="chooseAgree()">Đồng ý nhaaaaaa</button>
+                <button class="btn-decline" onclick="chooseDecline()">Không nhaa</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="step-decline" class="screen hidden">
+        <div class="card">
+            <h2>Cảm ơn cậu đã dành thời gian đọc bức thư nhé.</h2>
+            <p>Rất mong cậu sẽ luôn hạnh phúc, học giỏi và đỗ nguyện vọng 1 nè.</p>
+        </div>
+    </section>
+
+    <section id="step3-movies" class="screen hidden">
+        <div class="card wide">
+            <h2>Chọn phim cậu muốn xem nè</h2>
+            <div id="movie-list" class="movie-container"></div>
+        </div>
+    </section>
+
+    <section id="step-final" class="screen hidden">
+        <div class="card">
+            <h2>Tớ đã nhận đượcc rồi ạaaa</h2>
+            <p>Cảm ơn Manhhh rất rất nhiều. Hẹn gặp cậu hôm đó nhé!</p>
+            <p>Mọi thắc mắc liên hệ:</p>
+            <a href="https://www.facebook.com/khuat.van.khang.88785/">https://www.facebook.com/khuat.van.khang.88785/</a>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

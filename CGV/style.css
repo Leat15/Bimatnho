@@ -1,0 +1,261 @@
+:root {
+    --bg-gradient: linear-gradient(135deg, #fff0f5 0%, #ffe4e1 100%);
+    --card-bg: rgba(255, 255, 255, 0.95);
+    --text-main: #5a4f4f;
+    --btn-primary: #ff9aab;
+    --btn-hover: #ff758c;
+    --btn-decline: #e8e8e8;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Quicksand', sans-serif;
+    background: var(--bg-gradient);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+}
+
+
+/* HIỆU ỨNG LOADING */
+#loading-screen {
+    position: fixed;
+    inset: 0;
+    background: var(--bg-gradient);
+    z-index: 1000;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.8s ease;
+}
+
+.loading-img {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid white;
+    box-shadow: 0 0 25px rgba(255, 154, 171, 0.5);
+    animation: pulse 1.5s infinite; /* Hiệu ứng nhịp đập */
+}
+
+.loading-text {
+    margin-top: 20px;
+    font-size: 1.3rem;
+    color: #ff758c;
+    font-weight: 700;
+}
+
+@keyframes pulse {
+    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 154, 171, 0.7); }
+    50% { transform: scale(1.05); box-shadow: 0 0 0 15px rgba(255, 154, 171, 0); }
+    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(255, 154, 171, 0); }
+}
+
+.fade-out-up {
+    opacity: 0 !important;
+    transform: translateY(-30px) !important;
+    transition: opacity 1.5s ease, transform 1.5s ease !important;
+}
+
+#greeting-text {
+    font-family: 'Pacifico', cursive;
+    font-size: 4rem; /* Chữ rất to */
+    color: #ff758c;
+    text-align: center;
+    margin-bottom: 25px;
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.08);
+}
+
+.screen {
+    display: none;
+    width: 100%;
+    padding: 20px;
+    flex-direction: column;
+    align-items: center;
+}
+
+.screen.active {
+    display: flex !important;
+    animation: fadeInScreen 1s ease-in-out;
+}
+
+.card {
+    background-color: var(--card-bg);
+    padding: 30px 20px; /* Thu nhỏ padding một chút cho mobile */
+    border-radius: 25px;
+    box-shadow: 0 15px 35px rgba(255, 154, 171, 0.2);
+    text-align: center;
+    width: 90%;          /* Chiếm 90% chiều rộng màn hình */
+    max-width: 450px;
+    margin: 10px auto;   /* Căn giữa */
+    
+    /* QUAN TRỌNG: Giúp nội dung bên trong tự xuống dòng */
+    word-wrap: break-word; 
+    overflow-wrap: break-word;
+    word-break: break-word; 
+}
+
+/* Xử lý riêng cho các thẻ tiêu đề h2 (như chữ "Tớ đã nhận được...") */
+.card h2 {
+    font-size: 1.5rem;    /* Giảm size chữ tiêu đề trên mobile */
+    line-height: 1.4;
+    margin-bottom: 15px;
+    white-space: normal;  /* Đảm bảo không bị ép trên 1 hàng */
+}
+
+/* Xử lý cho các đường link (như link Facebook bị dài quá khung) */
+.card a {
+    display: block;       /* Biến link thành khối để dễ xuống dòng */
+    color: #007bff;
+    text-decoration: none;
+    font-size: 0.9rem;
+    word-break: break-all; /* Ép đường link dài phải ngắt dòng */
+    margin-top: 10px;
+}
+
+.card.wide { max-width: 650px; }
+
+h2 { margin-bottom: 25px; color: #ff758c; font-size: 1.8rem; }
+p { line-height: 1.7; margin-bottom: 18px; }
+
+input[type="text"], input[type="datetime-local"] {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 25px;
+    border: 2px solid #ffe4e1;
+    border-radius: 12px;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 1.1rem;
+    outline: none;
+    transition: 0.3s;
+}
+
+input[type="text"]:focus, input[type="datetime-local"]:focus { border-color: var(--btn-primary); }
+
+button {
+    background-color: var(--btn-primary);
+    color: white;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 30px;
+    font-size: 1.15rem;
+    font-weight: 700;
+    font-family: 'Quicksand', sans-serif;
+    cursor: pointer;
+    transition: 0.3s;
+    margin: 8px;
+}
+
+button:hover { background-color: var(--btn-hover); transform: translateY(-2px); }
+
+.btn-decline { background-color: var(--btn-decline); color: #777; }
+.btn-decline:hover { background-color: #d1d1d1; }
+
+.error { color: #ff6b81; font-size: 1rem; margin-top: -10px; margin-bottom: 20px; }
+.hidden { display: none !important; }
+
+/* Hiệu ứng nổi chữ chậm rãi */
+.fade-text {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 1.5s ease, transform 1.5s ease;
+}
+.fade-text.show { opacity: 1; transform: translateY(0); }
+
+.movie-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; }
+.movie-card { border: 2px solid #ffe4e1; border-radius: 15px; padding: 20px; cursor: pointer; transition: 0.3s; background: white; }
+.movie-card:hover { border-color: var(--btn-primary); transform: translateY(-5px); box-shadow: 0 10px 20px rgba(255, 154, 171, 0.15); }
+.movie-card h3 { font-size: 1.25rem; margin-bottom: 8px; }
+
+.user-name {
+    display: inline-block; 
+    white-space: nowrap;  
+}
+
+@media (max-width: 600px) {
+    #greeting-text {
+        font-size: 2.8rem !important; /* Giảm size chữ một chút để không bị tràn màn hình điện thoại */
+        line-height: 1.2;            /* Khoảng cách giữa 2 dòng vừa phải */
+        padding: 0 10px;             /* Tránh chữ chạm sát mép màn hình */
+    }
+    
+    .card {
+        width: 90%;                  /* Khung thư chiếm 90% chiều rộng máy */
+        padding: 30px 20px;          /* Thu nhỏ padding cho đỡ chiếm diện tích */
+        font-size: 1.1rem;           /* Chữ trong khung nhỏ lại một xíu cho cân đối */
+    }
+}
+
+#time {
+    cursor: pointer;
+    background-color: #fff;
+    text-align: center;
+    font-weight: 600;
+    color: #ff758c;
+}
+
+/* Tùy chỉnh lịch Flatpickr cho tone hồng */
+.flatpickr-calendar {
+    background: #fff0f5 !important;
+    border-radius: 20px !important;
+    border: 2px solid #ffb6c1 !important;
+    box-shadow: 0 10px 25px rgba(255, 154, 171, 0.25) !important;
+}
+
+.flatpickr-day.selected, .flatpickr-day.startRange, .flatpickr-day.endRange {
+    background: #ff758c !important;
+    border-color: #ff758c !important;
+}
+
+body, button, input, select, textarea, p, span {
+    font-family: 'Quicksand', sans-serif !important;
+}
+
+/* Riêng các tiêu đề h2 ở trang cuối nếu muốn điệu đà hơn */
+#step-final h2 {
+    font-family: 'Quicksand', sans-serif !important;
+    font-weight: 700; /* Làm đậm chữ tiêu đề */
+    letter-spacing: -0.5px; /* Giúp các chữ Tiếng Việt sát nhau đẹp hơn */
+}
+
+/* Nếu bạn muốn chữ "Tớ đã nhận được..." dùng font viết tay Pacifico cho giống chữ Xin chào */
+#step-final h2 {
+    /* font-family: 'Pacifico', cursive !important; */ /* Bỏ dấu comment nếu muốn font viết tay */
+    color: #ff758c;
+    font-size: 1.8rem;
+}
+
+/* Đảm bảo bảng chọn không bị che khuất trên màn hình nhỏ */
+.flatpickr-calendar.open {
+    z-index: 9999 !important;
+}
+
+@keyframes fadeInScreen { from { opacity: 0; } to { opacity: 1; } }
+form label { display: block; text-align: left; margin-bottom: 8px; font-weight: 700; color: #ff758c; }
+
+@media (max-width: 480px) {
+    /* Hạ cỡ chữ tổng thể để không bị tràn */
+    body {
+        font-size: 16px;
+    }
+
+    .card {
+        padding: 20px 15px;
+    }
+
+    h2 {
+        font-size: 1.3rem !important;
+    }
+
+    /* Đảm bảo các nút bấm không bị dính vào nhau */
+    button {
+        width: 100%;       /* Trên điện thoại nút bấm nên chiếm hết chiều ngang cho dễ ấn */
+        margin: 5px 0;
+        font-size: 1rem;
+    }
+}
